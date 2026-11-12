@@ -1,0 +1,23 @@
+name: Verify TEMİZ public website
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: |
+          node --check public/assets/js/site.js
+          node --check src/worker.js
+          node --check tests/site-smoke.mjs
+      - name: Run website smoke checks
+        run: node tests/site-smoke.mjs
