@@ -6,7 +6,7 @@ on:
 permissions:
   contents: read
 jobs:
-  deploy:
+  verify-and-deploy:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -14,9 +14,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install --global wrangler@4
+      - name: Verify static website
+        run: node tests/site-smoke.mjs
+      - name: Install Wrangler
+        run: npm install --global wrangler@4
       - name: Deploy Cloudflare Worker
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_ACCOUNT_ID: "5859b992437680e82e4d72a589652fcd"
         run: wrangler deploy --config wrangler.toml
