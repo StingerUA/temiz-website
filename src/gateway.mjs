@@ -1,6 +1,8 @@
 // Worker-side authentication gateway for the future standalone pilot.
 // Tokens are kept in HttpOnly, Secure cookies and are never returned to client JS.
 const MAX_AUTH=16*1024;
+const PUBLIC_ORIGIN='https://temiz-public-website.nncdecdgc.workers.dev';
+const AUTH_CALLBACK=`${PUBLIC_ORIGIN}/auth/callback`;
 const NO_STORE={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'};
 const json=(v,status=200,headers={})=>new Response(JSON.stringify(v),{status,headers:{...NO_STORE,'Content-Type':'application/json; charset=utf-8',...headers}});
 const b64url=bytes=>btoa(String.fromCharCode(...bytes)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
@@ -30,11 +32,11 @@ function sessionResponse(tokens,redirect=false) {
  headers.append('Set-Cookie',cookie('__Host-ti_access',tokens.access_token,Math.min(Math.max(Number(tokens.expires_in)||3600,60),3600)));
  headers.append('Set-Cookie',cookie('__Host-ti_refresh',tokens.refresh_token,2592000));
  headers.append('Set-Cookie',clearCookie('__Host-ti_pkce'));
- if(redirect){headers.set('Location','/business.html');return new Response(null,{status:303,headers});}
+ if(redirect){headers.set('Location','/business');return new Response(null,{status:303,headers});}
  return new Response(JSON.stringify({authenticated:true}),{status:200,headers});
 }
 function authFailureRedirect() {
- const headers=new Headers({...NO_STORE,Location:'/business.html?auth_error=1'});
+ const headers=new Headers({...NO_STORE,Location:'/business?auth_error=1'});
  headers.append('Set-Cookie',clearCookie('__Host-ti_pkce'));
  return new Response(null,{status:303,headers});
 }
@@ -76,7 +78,7 @@ export function createGateway(config,http=fetch) {
      if(!await googleEnabled())return json({error:'google_unavailable'},503);
      const {verifier,challenge}=await newPkce(),authorize=new URL(`${base}/auth/v1/authorize`);
      authorize.searchParams.set('provider','google');
-     authorize.searchParams.set('redirect_to',new URL('/auth/callback',target.origin).toString());
+     authorize.searchParams.set('redirect_to',AUTH_CALLBACK);
      authorize.searchParams.set('flow_type','pkce');
      authorize.searchParams.set('code_challenge',challenge);
      authorize.searchParams.set('code_challenge_method','s256');
@@ -119,7 +121,7 @@ export function createGateway(config,http=fetch) {
      return sessionResponse(await r.json());
     }
     const {verifier,challenge}=await newPkce();
-    const redirectTo=new URL('/auth/callback',target.origin).toString();
+    const redirectTo=AUTH_CALLBACK;
     const r=await auth(`signup?redirect_to=${encodeURIComponent(redirectTo)}`,{email,password:data.password,code_challenge:challenge,code_challenge_method:'s256'});
     if(!r.ok){
      let code='';try{const detail=await r.json();code=typeof detail?.error_code==='string'?detail.error_code:'';}catch{}

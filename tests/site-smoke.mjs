@@ -28,5 +28,13 @@ assert.ok(business.includes("temiz-wordmark.webp"));
 assert.match(businessJs,/\/api\/auth\/google/);
 assert.match(businessJs,/\/api\/auth\/providers/);
 assert.match(gateway,/path==='\/api\/auth\/google'/);
-assert.match(gateway,/\/business\.html/);
+assert.match(gateway,/business/);
 for (const asset of ["public/assets/images/temiz-favicon.webp","public/assets/images/temiz-wordmark.webp"]) await access(asset);
+
+assert.match(gateway,/const PUBLIC_ORIGIN='https:\/\/temiz-public-website\.nncdecdgc\.workers\.dev'/);
+assert.match(gateway,/AUTH_CALLBACK/);
+assert.match(gateway,/Location:'\/business\?auth_error=1'/);
+assert.match(gateway,/Location','\/business'/);
+assert.match(worker,/url\.pathname==='\/business'/);
+assert.match(worker,/assetUrl\.pathname='\/business\.html'/);
+assert.match(worker,/url\.pathname==='\/business\.html'/);
