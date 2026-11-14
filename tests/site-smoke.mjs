@@ -23,8 +23,8 @@ console.log("TEMİZ website and business portal smoke checks passed.");
 
 const gateway = await readFile("src/gateway.mjs", "utf8");
 assert.match(business,/id="google-login"/);
-assert.match(business,/temiz-favicon\\.webp/);
-assert.match(business,/temiz-wordmark\\.webp/);
+assert.ok(business.includes("temiz-favicon.webp"));
+assert.ok(business.includes("temiz-wordmark.webp"));
 assert.match(businessJs,/\/api\/auth\/google/);
 assert.match(businessJs,/\/api\/auth\/providers/);
 assert.match(gateway,/path==='\/api\/auth\/google'/);
