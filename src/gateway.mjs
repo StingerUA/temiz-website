@@ -30,11 +30,11 @@ function sessionResponse(tokens,redirect=false) {
  headers.append('Set-Cookie',cookie('__Host-ti_access',tokens.access_token,Math.min(Math.max(Number(tokens.expires_in)||3600,60),3600)));
  headers.append('Set-Cookie',cookie('__Host-ti_refresh',tokens.refresh_token,2592000));
  headers.append('Set-Cookie',clearCookie('__Host-ti_pkce'));
- if(redirect){headers.set('Location','/');return new Response(null,{status:303,headers});}
+ if(redirect){headers.set('Location','/business.html');return new Response(null,{status:303,headers});}
  return new Response(JSON.stringify({authenticated:true}),{status:200,headers});
 }
 function authFailureRedirect() {
- const headers=new Headers({...NO_STORE,Location:'/?auth_error=1#'});
+ const headers=new Headers({...NO_STORE,Location:'/business.html?auth_error=1'});
  headers.append('Set-Cookie',clearCookie('__Host-ti_pkce'));
  return new Response(null,{status:303,headers});
 }
