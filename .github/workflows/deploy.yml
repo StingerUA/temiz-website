@@ -1,4 +1,4 @@
-name: Deploy TEMİZ public website
+name: Deploy YULA public website
 on:
   push:
     branches: [main]
