@@ -1,4 +1,4 @@
-name: Verify YULA public website
+name: Verify TEMİZ public website
 on:
   pull_request:
     branches: [main]

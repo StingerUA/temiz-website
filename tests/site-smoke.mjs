@@ -19,17 +19,17 @@ assert.match(businessJs,/\/api\/auth\//); assert.match(businessJs,/\/api\/app/);
 assert.match(businessJs,/price_halfpoints/); assert.match(businessJs,/value_kurus/);
 assert.match(worker,/createGateway/); assert.match(worker,/TEMIZ_SUPABASE_PUBLISHABLE_KEY/);
 await access("public/assets/css/business.css");
-console.log("YULA website and business portal smoke checks passed.");
+console.log("TEMİZ website and business portal smoke checks passed.");
 
 const gateway = await readFile("src/gateway.mjs", "utf8");
 assert.match(business,/id="google-login"/);
-assert.ok(business.includes("yula-symbol.webp"));
-assert.ok(business.includes("yula-wordmark.webp"));
+assert.ok(business.includes("temiz-favicon.webp"));
+assert.ok(business.includes("temiz-wordmark.webp"));
 assert.match(businessJs,/\/api\/auth\/google/);
 assert.match(businessJs,/\/api\/auth\/providers/);
 assert.match(gateway,/path==='\/api\/auth\/google'/);
 assert.match(gateway,/business/);
-for (const asset of ["public/assets/images/yula-symbol.webp","public/assets/images/yula-wordmark.webp"]) await access(asset);
+for (const asset of ["public/assets/images/temiz-favicon.webp","public/assets/images/temiz-wordmark.webp"]) await access(asset);
 
 assert.match(gateway,/const PUBLIC_ORIGIN='https:\/\/temiz-public-website\.nncdecdgc\.workers\.dev'/);
 assert.match(gateway,/AUTH_CALLBACK/);
